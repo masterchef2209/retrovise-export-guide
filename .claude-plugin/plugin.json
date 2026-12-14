@@ -6,5 +6,6 @@
     "name": "Retrovise"
   },
   "homepage": "https://photos.system2arena.fyi",
-  "license": "LicenseRef-Retrovise-Guide"
+  "license": "LicenseRef-Retrovise-Guide",
+  "privacyPolicyUrl": "https://github.com/masterchef2209/retrovise-export-guide/blob/main/README.md#privacy-and-support"
 }

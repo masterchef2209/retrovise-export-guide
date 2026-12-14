@@ -10,9 +10,9 @@ The guide should report 400 splats across two layers, a portrait frame and an ap
 
 ## Privacy and support
 
-Share only the relevant metadata as text or a redacted error. Keep photos, private links, credentials and archives out of chat. This skill has no tools, storage or network connections. Your assistant provider handles chat messages under its own privacy policy.
+Share only the relevant metadata as text or a redacted error. Keep photos, private links, credentials and archives out of chat. This skill has no tools, storage or network connections. The guide sends no data to Retrovise. Retrovise does not receive or retain your conversation through this skill. Your assistant provider handles chat messages under its own privacy policy.
 
-[Support](https://photos.system2arena.fyi/support) · [Privacy](https://photos.system2arena.fyi/privacy) · [Terms](https://photos.system2arena.fyi/terms)
+[Support](https://photos.system2arena.fyi/support) · [Terms](https://photos.system2arena.fyi/terms)
 
 ## LicenseRef-Retrovise-Guide
 
