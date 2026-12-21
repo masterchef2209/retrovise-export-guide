@@ -2,17 +2,17 @@
 
 Turn a photo into an explorable 3D world. Preview a camera move, save your world privately and make a QR photo that reopens it. Already have a Retrovise owner export? Convert the ZIP into a Blender scene locally.
 
-**What's new in 0.4.0** — The original manual export guide is still available. This update adds a local Node.js MCP server with five tools. It can open a private review on your computer, connect to Retrovise with your permission and write files in your Retrovise folder. Installing the plugin starts no upload, generation or purchase.
+**What's new in 0.4.1** — The original manual export guide is still available. This update adds a local Node.js MCP server with five tools. It can open a private review on your computer, connect to Retrovise with your permission and write files in your Retrovise folder. Installing the plugin starts no upload, generation or purchase.
 
 ## Get started
 
-Use Claude Code on your computer with Node.js 22 or newer on PATH. Install Retrovise from the directory and start a new session. The plugin keeps its original ID.
+Use Claude Code on your computer with Node.js 22 or newer on PATH. The web version of Claude cannot run this local server. Check the version in the directory first. Version 0.1.1 contains only the manual guide. When version 0.4.1 or later is listed, install it and start a new session.
 
 ```text
 /plugin install retrovise-export-guide@anthropic-plugin-directory
 ```
 
-Check that you have version 0.4.0 or newer. Version 0.1.1 contains only the manual export guide. Try any of these prompts.
+## Try these prompts
 
 - “Use Retrovise to make a 3D world from a photo I’ll choose.”
 - “Check the progress of my Retrovise world.”

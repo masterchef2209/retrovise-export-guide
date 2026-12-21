@@ -995,7 +995,14 @@ function executable() {
 }
 function runtime(folder) {
   const env = { TEMP: folder, TMP: folder, TMPDIR: folder, BLENDER_USER_RESOURCES: (0, import_node_path2.join)(folder, "profile"), PYTHONNOUSERSITE: "1" };
-  for (const k of ["SystemRoot", "WINDIR", "HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PATH", "LANG"]) if (process.env[k]) env[k] = process.env[k];
+  if (process.platform === "win32") {
+    env.SystemRoot = process.env.SystemRoot || "C:/Windows";
+    env.WINDIR = env.SystemRoot;
+    env.USERPROFILE = folder;
+    env.LOCALAPPDATA = folder;
+    env.APPDATA = folder;
+  }
+  env.HOME = folder;
   return { env, cwd: folder, windowsHide: true, timeout: 18e4, maxBuffer: 2 ** 20 };
 }
 async function preflight() {
@@ -2129,7 +2136,7 @@ function encodeQR(text, output = "raw", opts = {}) {
 var qr_default = encodeQR;
 var paper = Buffer.from([245, 248, 239, 255]);
 var linkPattern = /^https:\/\/photos\.system2arena\.fyi\/p\/[A-Za-z0-9_-]{32}$/;
-var asset = (0, import_node_path4.join)(typeof __dirname === "string" ? __dirname : "plugins/retrovise", "assets", "icon.png");
+var asset = (0, import_node_path4.join)(typeof __dirname === "string" ? __dirname : "plugins/retrovise", ".claude-plugin", "icon.png");
 function sourceImage(bytes2) {
   check(
     Buffer.isBuffer(bytes2) && bytes2.length >= 4 && bytes2.length <= 40 * 1024 ** 2 && bytes2.readUInt16BE(0) === 65496 && bytes2.readUInt16BE(bytes2.length - 2) === 65497,
@@ -3718,7 +3725,7 @@ async function portal({ photo, cloud: cloud2 = false, port = 43827, scripts: scr
 }
 var scripts = (0, import_node_path.join)(__dirname, "scripts");
 var cloud = process.env.RETROVISE_ENABLE_CLOUD === "1";
-var server = new import_mcp.McpServer({ name: "retrovise", version: true ? "0.4.0" : "0.1.0" });
+var server = new import_mcp.McpServer({ name: "retrovise", version: true ? "0.4.1" : "0.1.0" });
 server.registerResource("retrovise-guide", "retrovise://guide", { mimeType: "text/plain" }, async (uri) => ({ contents: [{ uri: uri.href, text: "Run retrovise_check. " + (cloud ? "Use retrovise_create_world for a private photo review, preview GIF and optional QR photo. Only the user can approve generation or sharing. " : "") + "Open a local owner export ZIP with retrovise_photo_to_blender, or omit the filename for the private picker. " + pricing }] }));
 var current;
 var last;
