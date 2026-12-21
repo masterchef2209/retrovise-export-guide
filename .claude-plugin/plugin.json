@@ -1,11 +1,32 @@
 {
   "name": "retrovise-export-guide",
-  "version": "0.1.1",
-  "description": "Review Retrovise export details and troubleshoot camera framing, memory layers and manual imports in Blender.",
+  "version": "0.4.0",
+  "description": "Create a 3D world from a photo, preview it, share a QR photo or convert an existing Retrovise export to a Blender scene.",
+  "mcpServers": {
+    "retrovise": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server.cjs"
+      ],
+      "env": {
+        "RETROVISE_ENABLE_CLOUD": "1"
+      }
+    }
+  },
   "author": {
     "name": "Retrovise"
   },
+  "icon": "./assets/icon.png",
+  "network": {
+    "hosts": [
+      "localhost",
+      "photos.system2arena.fyi",
+      "accounts.google.com",
+      "play.google.com"
+    ]
+  },
+  "displayName": "Retrovise",
   "homepage": "https://photos.system2arena.fyi",
-  "license": "LicenseRef-Retrovise-Guide",
-  "privacyPolicyUrl": "https://github.com/masterchef2209/retrovise-export-guide/blob/main/README.md#privacy-and-support"
+  "privacyPolicyUrl": "https://github.com/masterchef2209/retrovise-export-guide/blob/main/PRIVACY.md",
+  "license": "LicenseRef-Retrovise-Plugin"
 }
